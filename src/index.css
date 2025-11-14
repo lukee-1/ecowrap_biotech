@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Rohit BioTech Design System - Eco-Friendly Theme
+All colors MUST be HSL. Green sustainability focus.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 140 20% 15%;
+    
+    /* Eco-friendly primary palette */
+    --primary: 140 65% 30%;        /* Forest green #2E7D32 */
+    --primary-glow: 140 45% 45%;   /* Lighter green */
+    --primary-foreground: 0 0% 98%;
+    
+    /* Secondary earth tones */
+    --secondary: 45 30% 90%;       /* Cream/beige */
+    --secondary-foreground: 140 20% 15%;
+    
+    /* Accent sage green */
+    --accent: 120 25% 75%;         /* Sage green */
+    --accent-foreground: 140 20% 15%;
+    
+    /* Supporting colors */
+    --card: 0 0% 100%;
+    --card-foreground: 140 20% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 20% 15%;
+    --muted: 45 20% 95%;
+    --muted-foreground: 140 15% 45%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 140 15% 85%;
+    --input: 140 15% 90%;
+    --ring: 140 65% 30%;
+    --radius: 0.75rem;
+    
+    /* Nature-inspired gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--secondary)));
+    --gradient-earth: linear-gradient(45deg, hsl(var(--secondary)), hsl(var(--accent)));
+    
+    /* Eco shadows with green tints */
+    --shadow-eco: 0 10px 30px -10px hsl(var(--primary) / 0.2);
+    --shadow-gentle: 0 4px 20px -5px hsl(var(--primary) / 0.15);
+    
+    /* Smooth eco transitions */
+    --transition-eco: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 140 20% 8%;
+    --foreground: 140 5% 95%;
+    --primary: 140 45% 50%;
+    --primary-foreground: 140 20% 8%;
+    --secondary: 140 10% 15%;
+    --secondary-foreground: 140 5% 85%;
+    --accent: 120 15% 25%;
+    --accent-foreground: 140 5% 90%;
+    --card: 140 15% 10%;
+    --card-foreground: 140 5% 90%;
+    --popover: 140 15% 10%;
+    --popover-foreground: 140 5% 90%;
+    --muted: 140 10% 20%;
+    --muted-foreground: 140 5% 65%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 140 10% 20%;
+    --input: 140 10% 20%;
+    --ring: 140 45% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Eco-friendly component styles */
+  .eco-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .earth-gradient {
+    background: var(--gradient-earth);
+  }
+  
+  .eco-shadow {
+    box-shadow: var(--shadow-eco);
+  }
+  
+  .gentle-shadow {
+    box-shadow: var(--shadow-gentle);
+  }
+  
+  .eco-transition {
+    transition: var(--transition-eco);
+  }
+  
+  /* Animated leaf effect */
+  .leaf-float {
+    animation: leafFloat 3s ease-in-out infinite;
+  }
+  
+  @keyframes leafFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  
+  /* Hero section specific styles */
+  .hero-text {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
